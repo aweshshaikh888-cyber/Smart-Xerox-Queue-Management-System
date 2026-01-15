@@ -1,0 +1,81 @@
+{% extends "xerox/base.html" %}
+
+{% block title %}History - Smart Xerox{% endblock %}
+
+{% block content %}
+<main>
+  <section id="history" class="card">
+    <h2>Complete Xerox History</h2>
+    <p class="subtitle">
+      All Xerox jobs handled by the shop (both completed and cancelled), with full in/out data.
+    </p>
+    <table class="queue-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th>Document</th>
+          <th>Copies</th>
+          <th>Type</th>
+          <th>Session</th>
+          <th>Rate (₹)</th>
+          <th>Total (₹)</th>
+          <th>Payment</th>
+          <th>Status</th>
+          <th>Created At</th>
+          <th>Closed At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if history %}
+        {% for job in history %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ job.customer_name }}</td>
+          <td>{{ job.customer_phone|default:"N/A" }}</td>
+          <td>
+            {% if job.document_url %}
+            <a href="{{ job.document_url }}" target="_blank" class="link-light">
+              {{ job.document_name }}
+            </a>
+            {% else %}
+            {{ job.document_name }}
+            {% endif %}
+          </td>
+          <td>{{ job.copies }}</td>
+          <td>{{ job.copy_type|title }}</td>
+          <td>{{ job.session|title }}</td>
+          <td>{{ job.rate }}</td>
+          <td>{{ job.total }}</td>
+          <td>
+            {% if job.payment_status == "paid" %}
+            <span class="status-pill completed">Paid</span>
+            {% else %}
+            <span class="status-pill pending">Unpaid</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if job.status == 'completed' %}
+            <span class="status-pill completed">Completed</span>
+            {% elif job.status == 'cancelled' %}
+            <span class="status-pill pending">Cancelled</span>
+            {% else %}
+            <span class="status-pill pending">{{ job.status|title }}</span>
+            {% endif %}
+          </td>
+          <td>{{ job.created_at }}</td>
+          <td>{{ job.closed_at }}</td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr>
+          <td colspan="13">No completed jobs yet.</td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}
+

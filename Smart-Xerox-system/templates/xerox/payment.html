@@ -1,0 +1,76 @@
+{% extends "xerox/base.html" %}
+
+{% block title %}Payment - Smart Xerox{% endblock %}
+
+{% block content %}
+<main>
+  <section class="card">
+    <h2>Payment for Job #{{ job.id }}</h2>
+    <p class="subtitle">Complete payment to process your Xerox job</p>
+    
+    {% if job.payment_status == "paid" %}
+    <div style="background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 10px; padding: 1rem; margin-bottom: 1rem;">
+      <p style="color: #4ade80; margin: 0;">✓ Payment already completed on {{ job.paid_at }}</p>
+    </div>
+    {% endif %}
+    
+    <div style="background: rgba(15, 23, 42, 0.6); border-radius: 12px; padding: 1.5rem; margin: 1rem 0;">
+      <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+          <td style="padding: 0.5rem 0; color: #9ca3af;">Customer:</td>
+          <td style="padding: 0.5rem 0; font-weight: 600;">{{ job.customer_name }}</td>
+        </tr>
+        <tr>
+          <td style="padding: 0.5rem 0; color: #9ca3af;">Phone:</td>
+          <td style="padding: 0.5rem 0; font-weight: 600;">{{ job.customer_phone }}</td>
+        </tr>
+        <tr>
+          <td style="padding: 0.5rem 0; color: #9ca3af;">Document:</td>
+          <td style="padding: 0.5rem 0;">{{ job.document_name }}</td>
+        </tr>
+        <tr>
+          <td style="padding: 0.5rem 0; color: #9ca3af;">Copies:</td>
+          <td style="padding: 0.5rem 0;">{{ job.copies }}</td>
+        </tr>
+        <tr>
+          <td style="padding: 0.5rem 0; color: #9ca3af;">Type:</td>
+          <td style="padding: 0.5rem 0;">{{ job.copy_type|title }}</td>
+        </tr>
+        <tr>
+          <td style="padding: 0.5rem 0; color: #9ca3af;">Session:</td>
+          <td style="padding: 0.5rem 0;">{{ job.session|title }}</td>
+        </tr>
+        <tr style="border-top: 1px solid rgba(148, 163, 184, 0.3); margin-top: 0.5rem;">
+          <td style="padding: 0.75rem 0; color: #cbd5f5; font-weight: 600;">Rate per copy:</td>
+          <td style="padding: 0.75rem 0; font-weight: 600;">₹{{ job.rate }}</td>
+        </tr>
+        <tr>
+          <td style="padding: 0.5rem 0; color: #cbd5f5; font-weight: 600; font-size: 1.1rem;">Total Amount:</td>
+          <td style="padding: 0.5rem 0; font-weight: 700; font-size: 1.3rem; color: #22c55e;">₹{{ job.total }}</td>
+        </tr>
+      </table>
+    </div>
+    
+    {% if job.payment_status != "paid" %}
+    <form method="post">
+      {% csrf_token %}
+      <div style="background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.3); border-radius: 10px; padding: 1rem; margin: 1rem 0;">
+        <p style="color: #facc15; margin: 0; font-size: 0.9rem;">
+          ⚠️ Payment is required before your job can be processed by the shop owner.
+        </p>
+      </div>
+      <button type="submit" class="btn primary full-width" style="margin-top: 1rem;">
+        Mark as Paid
+      </button>
+      <p style="text-align: center; margin-top: 0.75rem; font-size: 0.85rem; color: #9ca3af;">
+        In production, integrate with UPI/Card payment gateway here.
+      </p>
+    </form>
+    {% else %}
+    <a href="{% url 'xerox:customer_queue' %}" class="btn primary full-width" style="margin-top: 1rem; text-decoration: none; display: block; text-align: center;">
+      Back to Queue
+    </a>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

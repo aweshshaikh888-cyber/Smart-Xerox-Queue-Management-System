@@ -1,0 +1,46 @@
+{% extends "xerox/base.html" %}
+
+{% block title %}Contact - Smart Xerox{% endblock %}
+
+{% block content %}
+<main>
+  <section class="card contact-card">
+    <h2>Contact Smart Xerox Center</h2>
+    <p class="subtitle">
+      Reach us for any questions about your Xerox jobs, payments, or timings.
+    </p>
+    <div class="contact-grid">
+      <div>
+        <h3>Store Details</h3>
+        <p><strong>Email:</strong> support@smartxerox.example.com</p>
+        <p><strong>Phone:</strong> +91-12345-67890</p>
+        <p><strong>Address:</strong> Smart Xerox Center, Sangamner, Dist.Ahilyanagar, State.Maharashtra India</p>
+        <p><strong>Working Hours:</strong> 9:00 AM – 9:00 PM</p>
+      </div>
+      <div>
+        <h3>Quick Message</h3>
+        <form>
+          <div class="form-group">
+            <label for="contact_name">Your Name</label>
+            <input id="contact_name" type="text" placeholder="Enter contact" />
+          </div>
+          <div class="form-group">
+            <label for="contact_email">Email</label>
+            <input id="contact_email" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="contact_message">Message</label>
+            <textarea
+              id="contact_message"
+              rows="4"
+              placeholder="Type your question or feedback here..."
+            ></textarea>
+          </div>
+          <button type="button" class="btn primary full-width">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+

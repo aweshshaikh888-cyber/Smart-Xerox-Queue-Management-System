@@ -1,0 +1,58 @@
+{% extends "xerox/base.html" %}
+
+{% block title %}Dashboard - Smart Xerox{% endblock %}
+
+{% block content %}
+<main>
+  <section id="xerox" class="card">
+    <h2>New Xerox Job</h2>
+    <p class="subtitle">Hi {{ customer_name }} ({{ customer_phone }}), upload your document, choose copies & session.</p>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      
+
+      <div class="form-group">
+        <label for="document">Upload Document (PDF or Image)</label>
+        <input
+          type="file"
+          id="document"
+          name="document"
+          accept=".pdf,image/*"
+          required
+        />
+      </div>
+
+      
+
+      <div class="form-group">
+        <label for="copies">Number of Copies</label>
+        <input type="number" id="copies" name="copies" min="1" value="1" required />
+      </div>
+
+      <div class="form-group">
+        <label for="copy_type">Copy Type</label>
+        <select id="copy_type" name="copy_type" required>
+          <option value="black-white">Black &amp; White</option>
+          <option value="color">Color</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <span class="label">Session</span>
+        <div class="options-row">
+          <label><input type="radio" name="session" value="morning" checked /> Morning</label>
+          <label><input type="radio" name="session" value="afternoon" /> Afternoon</label>
+          <label><input type="radio" name="session" value="evening" /> Evening</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn primary">Add to Queue</button>
+    </form>
+    <p class="price-note">
+      Black &amp; White: <strong>₹2</strong> per copy &nbsp;|&nbsp;
+      Color: <strong>₹10</strong> per copy
+    </p>
+  </section>
+</main>
+{% endblock %}
+

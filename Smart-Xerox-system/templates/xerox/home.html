@@ -1,0 +1,192 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Xerox System - Welcome</title>
+    <link rel="stylesheet" href="{% static 'xerox/styles.css' %}" />
+    <style>
+      .landing-hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+      }
+      .landing-container {
+        max-width: 900px;
+        width: 100%;
+        text-align: center;
+      }
+      .landing-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #22c55e, #38bdf8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .landing-subtitle {
+        font-size: 1.2rem;
+        color: #9ca3af;
+        margin-bottom: 3rem;
+      }
+      .login-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+      .login-option-card {
+        background: radial-gradient(circle at top left, #111827, #020617);
+        border-radius: 20px;
+        padding: 2.5rem 2rem;
+        box-shadow: 0 28px 70px rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        color: #e5e7eb;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .login-option-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 35px 80px rgba(15, 23, 42, 1);
+      }
+      .login-option-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #fff;
+      }
+      .login-option-card p {
+        color: #9ca3af;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+      .login-option-card .btn {
+        width: 100%;
+        margin-top: 0;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      .owner-badge {
+        display: inline-block;
+        background: rgba(239, 68, 68, 0.15);
+        color: #fca5a5;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .customer-badge {
+        display: inline-block;
+        background: rgba(34, 197, 94, 0.15);
+        color: #86efac;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .feature-list-small {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+        text-align: left;
+      }
+      .feature-list-small li {
+        padding: 0.5rem 0;
+        color: #cbd5f5;
+        font-size: 0.9rem;
+      }
+      .feature-list-small li:before {
+        content: "✓ ";
+        color: #22c55e;
+        font-weight: bold;
+        margin-right: 0.5rem;
+      }
+      @media (max-width: 640px) {
+        .landing-title {
+          font-size: 2rem;
+        }
+        .landing-subtitle {
+          font-size: 1rem;
+        }
+        .login-options {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="login-body">
+    <!-- <nav class="navbar">
+      <div class="navbar-brand">Smart Xerox System</div>
+      <ul class="navbar-links">
+        <li><a href="{% url 'xerox:customer_login' %}">Customer Login</a></li>
+        <li><a href="{% url 'xerox:owner_login' %}">Owner Login</a></li>
+      </ul>
+    </nav> -->
+
+    <div class="landing-hero">
+      <div class="landing-container">
+        <h1 class="landing-title">Smart Xerox System</h1>
+        <p class="landing-subtitle">Choose your login option to get started</p>
+        
+        <div class="login-options">
+          <!-- Customer Login Option -->
+          <div class="login-option-card">
+            <div class="customer-badge">For Customers</div>
+            <h3>Customer Service</h3>
+            <p>Access Xerox services, upload documents, and track your printing jobs.</p>
+            <ul class="feature-list-small">
+              <li>Upload documents easily</li>
+              <li>Track your queue</li>
+              <li>Make payments online</li>
+              <li>Secure account access</li>
+            </ul>
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+              <a href="{% url 'xerox:customer_login' %}" class="btn primary" style="flex: 1; text-decoration: none; text-align: center;">
+                Customer Login
+              </a>
+              <a href="{% url 'xerox:customer_signup' %}" class="btn" style="flex: 1; text-decoration: none; text-align: center; background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3);">
+                Sign Up
+              </a>
+            </div>
+          </div>
+
+          <!-- Owner Login/Signup Option -->
+          <div class="login-option-card">
+            <div class="owner-badge">For Shop Owners</div>
+            <h3>Owner / Admin Access</h3>
+            <p>Manage queue, view documents, and handle all customer requests. Multiple shop owners can create accounts and login.</p>
+            <ul class="feature-list-small">
+              <li>Create your owner account</li>
+              <li>Manage customer queue</li>
+              <li>View all documents</li>
+              <li>Handle payments</li>
+              <li>Complete jobs</li>
+            </ul>
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+              <a href="{% url 'xerox:owner_login' %}" class="btn primary" style="flex: 1; text-decoration: none; text-align: center;">
+                Owner Login
+              </a>
+              <a href="{% url 'xerox:owner_signup' %}" class="btn" style="flex: 1; text-decoration: none; text-align: center; background: rgba(56, 189, 248, 0.15); color: #93c5fd; border: 1px solid rgba(56, 189, 248, 0.3);">
+                Sign Up
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>&copy; 2026 Smart Xerox System</span>
+    </footer>
+  </body>
+</html>

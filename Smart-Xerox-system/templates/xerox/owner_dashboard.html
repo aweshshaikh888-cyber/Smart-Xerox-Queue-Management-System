@@ -1,0 +1,93 @@
+{% extends "xerox/base.html" %}
+
+{% block title %}Owner Dashboard - Smart Xerox{% endblock %}
+
+{% block content %}
+<main>
+  <section class="card">
+    <h2>Shop Owner Panel</h2>
+    <p class="subtitle">Hello {{ owner }}, here are all customer Xerox jobs in the queue.</p>
+    {% if error %}
+    <div style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; padding: 1rem; margin-bottom: 1rem;">
+      <p style="color: #ef4444; margin: 0;">⚠️ {{ error }}</p>
+    </div>
+    {% endif %}
+    <table class="queue-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th>Document</th>
+          <th>Copies</th>
+          <th>Type</th>
+          <th>Rate (₹)</th>
+          <th>Total (₹)</th>
+          <th>Session</th>
+          <th>Payment</th>
+          <th>Status</th>
+          <th>Created At</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if queue %}
+        {% for job in queue %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ job.customer_name }}</td>
+          <td>{{ job.customer_phone|default:"N/A" }}</td>
+          <td>
+            {% if job.document_url %}
+            <a href="{{ job.document_url }}" target="_blank" class="link-light">
+              {{ job.document_name }}
+            </a>
+            {% else %}
+            {{ job.document_name }}
+            {% endif %}
+          </td>
+          <td>{{ job.copies }}</td>
+          <td>{{ job.copy_type|title }}</td>
+          <td>{{ job.rate }}</td>
+          <td>{{ job.total }}</td>
+          <td>{{ job.session|title }}</td>
+          <td>
+            {% if job.payment_status == "paid" %}
+            <span class="status-pill completed">Paid</span>
+            {% else %}
+            <span class="status-pill pending" style="background: rgba(239, 68, 68, 0.15); color: #ef4444;">Unpaid</span>
+            {% endif %}
+          </td>
+          <td><span class="status-pill pending">Pending</span></td>
+          <td>{{ job.created_at }}</td>
+          <td>
+            <form method="post" class="inline-form">
+              {% csrf_token %}
+              <input type="hidden" name="job_id" value="{{ job.id }}" />
+              {% if job.payment_status == "paid" %}
+              <button type="submit" name="action" value="complete" class="btn small success">
+                Mark Completed
+              </button>
+              {% else %}
+              <button type="submit" name="action" value="complete" class="btn small" disabled style="opacity: 0.5; cursor: not-allowed;" title="Payment required">
+                Mark Completed
+              </button>
+              {% endif %}
+              <button type="submit" name="action" value="cancel" class="btn small danger">
+                Cancel
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr>
+          <td colspan="13">No jobs in queue yet.</td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}
+

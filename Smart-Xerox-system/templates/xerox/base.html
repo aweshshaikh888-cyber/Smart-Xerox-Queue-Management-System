@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Smart Xerox System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'xerox/styles.css' %}" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-brand">Smart Xerox System</div>
+      <ul class="navbar-links">
+        {% if request.session.customer_phone %}
+        <li><a href="{% url 'xerox:customer' %}">Home</a></li>
+        <li><a href="{% url 'xerox:customer_queue' %}">Queue</a></li>
+        <li><a href="{% url 'xerox:customer_contact' %}" target="_blank">Contact</a></li>
+        <li><a href="{% url 'xerox:customer_logout' %}">Logout</a></li>
+        {% else %}
+        <li><a href="{% url 'xerox:customer_login' %}">Customer Login</a></li>
+        {% endif %}
+        <li><a href="{% url 'xerox:owner_history' %}">History</a></li>
+        <li><a href="{% url 'xerox:owner_login' %}">Owner Login</a></li> 
+      </ul>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+      <span>&copy; 2026 Smart Xerox System</span>
+    </footer>
+    <script src="{% static 'xerox/app.js' %}"></script>
+  </body>
+</html>
+
